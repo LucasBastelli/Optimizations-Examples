@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <omp.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <string.h>
@@ -23,6 +24,7 @@ int main() {
 
     struct timeval begin, end;
     gettimeofday(&begin, 0);
+    //#pragma omp parallel for reduction(+:sum)
     for(int i = 0; i < n; i++) {
         sum += a[i];
     }
