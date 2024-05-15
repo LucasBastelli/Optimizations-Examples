@@ -1,7 +1,12 @@
 #include <immintrin.h>
 #include <omp.h>
 #include <stdlib.h>
-#define N 512
+#include <stdio.h>
+#include <malloc.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <sys/time.h>
+#define N 2048
 
 
 void multiply(float* A, float* B, float* C) {
@@ -27,18 +32,25 @@ int main() {
 
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < N; j++) {
-            a[i*N + j] = 2;
+            a[i*N + j] = 1;
             b[i*N + j] = 2;
         }
     }
     // Inicialize A e B como desejar
-
+    struct timeval begin, end;
+    gettimeofday(&begin, 0);
     multiply(a, b, c);
 
     int sum = 0;
     for (int i = 0; i < N; i++) {
         sum += c[i*N + i];
     }
+    gettimeofday(&end, 0);
+    long seconds = end.tv_sec - begin.tv_sec;
+    long microseconds = end.tv_usec - begin.tv_usec;
+    double elapsed = seconds + microseconds*1e-6;
+    printf("Time: %f\n", elapsed);
+    printf("Sum of principal Diagonal: %d\n", sum);
     free(a);
     free(b);
     free(c);

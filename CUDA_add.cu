@@ -1,4 +1,7 @@
 #include <stdio.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <sys/time.h>
 
 #define SIZE 1000
 #define THREADS_PER_BLOCK 256
@@ -24,7 +27,8 @@ int main() {
         a[i] = i;
         b[i] = i;
     }
-
+    struct timeval begin, end;
+    gettimeofday(&begin, 0);
     // Copy the arrays to memory GPU
     cudaMemcpy(dev_a, a, SIZE * sizeof(int), cudaMemcpyHostToDevice);
     cudaMemcpy(dev_b, b, SIZE * sizeof(int), cudaMemcpyHostToDevice);
@@ -34,7 +38,12 @@ int main() {
 
     // bring back array c to CPU
     cudaMemcpy(c, dev_c, SIZE * sizeof(int), cudaMemcpyDeviceToHost);
-
+    
+    gettimeofday(&end, 0);
+    long seconds = end.tv_sec - begin.tv_sec;
+    long microseconds = end.tv_usec - begin.tv_usec;
+    double elapsed = seconds + microseconds*1e-6;
+    printf("Time: %f\n", elapsed);
     // print the array
     for(int i = 0; i < SIZE; i++) {
           printf("%d\n", c[i]);
