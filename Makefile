@@ -2,7 +2,7 @@ CC = gcc
 CUDAC = nvcc
 CFLAGS = -O3 -Wall -mavx2 -fopenmp
 CUDAF = -O3
-PROGRAMS = AVX2_FloatMultiply avxintmu Sum_AVX1_OPENMP normal matrix_multi matrix_multi_AVX CUDA_add CUDA_multi
+PROGRAMS = AVX2_FloatMultiply avxintmu Sum_AVX1_OPENMP normal matrix_multi matrix_multi_AVX CUDA_add CUDA_multi CUDA_multiply_multigpu
 
 all:	$(PROGRAMS)
 
@@ -29,6 +29,9 @@ CUDA_add: CUDA_add.cu
 
 CUDA_multi: CUDA_multi.cu
 	$(CUDAC) $(CUDAF) -o CUDA_multi CUDA_multi.cu
+
+CUDA_multiply_multigpu: CUDA_multiply_multigpu.cu
+	$(CUDAC) $(CUDAF) -o CUDA_multiply_multigpu CUDA_multiply_multigpu.cu
 
 clean:
 	@rm -f $(PROGRAMS) *.o
